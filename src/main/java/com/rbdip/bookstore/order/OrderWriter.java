@@ -29,7 +29,7 @@ class OrderWriter {
 
         Order order = orderRepository.save(new Order(customer, NEW_STATUS));
         for (OrderLine line : lines) {
-            orderItemRepository.save(new OrderItem(order.getId(), line.product(), line.quantity()));
+            orderItemRepository.save(new OrderItem(order, line.product(), line.quantity()));
         }
         return order;
     }
