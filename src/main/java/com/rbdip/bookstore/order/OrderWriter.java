@@ -22,11 +22,10 @@ class OrderWriter {
     }
 
     Order save(CreateOrderRequest request, List<OrderLine> lines) {
-        String name = request.customerFullName();
-        String address = request.customerAddress();
-        String phone = request.customerPhone();
-        customerRepository.insertIfAbsent(name, address, phone);
-        Customer customer = customerRepository.findByFullNameAndAddressAndPhone(name, address, phone).orElseThrow();
+        customerRepository.lockForWrite();
+        long customerId = customerRepository.findOrCreateId(
+                request.customerFullName(), request.customerAddress(), request.customerPhone());
+        Customer customer = customerRepository.getReferenceById(customerId);
 
         Order order = orderRepository.save(new Order(customer, NEW_STATUS));
         for (OrderLine line : lines) {

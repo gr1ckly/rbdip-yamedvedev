@@ -35,7 +35,7 @@ class OrderNormalizationTest extends AbstractIntegrationTest {
                     VALUES (1, 'Book', 12.50, 2), (2, 'Out of print', 8.00, 3), (3, 'Out of print', 8.00, 1)
                     """);
 
-            Flyway.configure().dataSource(dataSource).schemas(schema).load().migrate();
+            Flyway.configure().dataSource(dataSource).schemas(schema).target("2").load().migrate();
 
             assertThat(jdbcTemplate.queryForList("""
                     SELECT customer_id FROM lab2_upgrade_test.orders ORDER BY id
